@@ -1,14 +1,21 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import { AuthProvider, RequireAuth } from '@/lib/auth-context';
-import Login from '@/pages/Login';
-import Dashboard from '@/pages/Dashboard';
-import Alerts from '@/pages/Alerts';
-import AlertDetail from '@/pages/AlertDetail';
-import Agents from '@/pages/Agents';
-import History from '@/pages/History';
-import Reports from '@/pages/Reports';
-import Settings from '@/pages/Settings';
+
+// Mỗi trang được tách thành file JS riêng, chỉ tải khi người dùng mở trang đó.
+const Login = lazy(() => import('@/pages/Login'));
+const Dashboard = lazy(() => import('@/pages/Dashboard'));
+const Alerts = lazy(() => import('@/pages/Alerts'));
+const AlertDetail = lazy(() => import('@/pages/AlertDetail'));
+const Agents = lazy(() => import('@/pages/Agents'));
+const History = lazy(() => import('@/pages/History'));
+const Reports = lazy(() => import('@/pages/Reports'));
+const Settings = lazy(() => import('@/pages/Settings'));
+
+function PageLoading() {
+  return <div className="p-10 text-center text-sm text-muted-foreground">Loading…</div>;
+}
 
 function NotFound() {
   return <section className="rounded-2xl border border-border/70 bg-card/60 p-10 text-center">Page not found.</section>;
@@ -18,6 +25,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<RequireAuth />}>
@@ -33,6 +41,7 @@ export default function App() {
             </Route>
           </Route>
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );
