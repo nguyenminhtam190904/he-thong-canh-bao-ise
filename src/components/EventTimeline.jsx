@@ -3,7 +3,7 @@ import { formatDateTime, statusLabel } from '@/lib/format';
 const ACTION_META = {
     created: { label: 'Alert detected', color: '#E3B341' },
     quarantined: { label: 'File quarantined', color: '#5B9DFF' },
-    resolved: { label: 'Resolution completed', color: '#4FB39B' },
+    resolved: { label: 'Resolution completed', color: '#10B981' },
     ignored: { label: 'Alert dismissed', color: '#8A90A0' },
     reopened: { label: 'Alert reopened', color: '#F08A3C' },
     note: { label: 'Note added', color: '#9AA3B2' },
@@ -15,7 +15,7 @@ export default function EventTimeline({ events = [], emptyLabel = 'No activity y
     }
 
     return (
-        <ol className="relative space-y-5 border-l border-border/70 pl-5">
+        <ol className="relative space-y-5 border-l border-border pl-5">
             {events.map((event) => {
                 const meta = ACTION_META[event.action] ?? ACTION_META.note;
                 return (
@@ -37,7 +37,7 @@ export default function EventTimeline({ events = [], emptyLabel = 'No activity y
                             {event.actor ? ` · ${event.actor}` : ''}
                         </p>
                         {event.note && (
-                            <p className="mt-1.5 rounded-lg border border-border/60 bg-white/[0.02] px-3 py-2 text-[12px] leading-relaxed text-muted-foreground">
+                            <p className="mt-1.5 rounded-md border border-border bg-white/[0.02] px-3 py-2 text-[12px] leading-relaxed text-muted-foreground">
                                 {event.note}
                             </p>
                         )}

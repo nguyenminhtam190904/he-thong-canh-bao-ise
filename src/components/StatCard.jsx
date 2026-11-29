@@ -1,10 +1,8 @@
-export default function StatCard({ label, value, hint, icon: Icon, accent = '#4FB39B' }) {
+import { cn } from '@/lib/utils';
+
+export default function StatCard({ label, value, hint, icon: Icon, accent = '#3B82F6', className }) {
     return (
-        <div className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-5 transition-colors duration-300 hover:border-border">
-            <div
-                className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full opacity-[0.16] blur-2xl transition-opacity duration-500 group-hover:opacity-30"
-                style={{ background: accent }}
-            />
+        <div className={cn('rounded-md border border-border bg-card p-4', className)}>
             <div className="flex items-start justify-between gap-3">
                 <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     {label}
@@ -14,7 +12,8 @@ export default function StatCard({ label, value, hint, icon: Icon, accent = '#4F
             <div className="mt-6 font-display text-[30px] leading-none tracking-tight text-foreground">
                 {value}
             </div>
-            {hint && <p className="mt-2 text-xs text-muted-foreground">{hint}</p>}
+            {/* Dòng phụ luôn nằm trên 1 dòng để các thẻ KPI cùng hàng có số dòng chữ bằng nhau; rê chuột để xem đủ nội dung */}
+            {hint && <p className="mt-2 truncate text-xs text-muted-foreground" title={hint}>{hint}</p>}
         </div>
     );
 }

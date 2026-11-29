@@ -18,7 +18,7 @@ function PageLoading() {
 }
 
 function NotFound() {
-  return <section className="rounded-2xl border border-border/70 bg-card/60 p-10 text-center">Page not found.</section>;
+  return <section className="rounded-md border border-border bg-card p-10 text-center">Page not found.</section>;
 }
 
 export default function App() {

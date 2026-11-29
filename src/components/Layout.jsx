@@ -8,13 +8,6 @@ export default function Layout() {
 
     return (
         <div className="relative min-h-screen bg-background">
-            <div
-                className="pointer-events-none fixed inset-0 -z-10"
-                style={{
-                    background:
-                        'radial-gradient(900px 420px at 12% -8%, rgba(79,179,155,0.10), transparent 65%), radial-gradient(760px 380px at 88% 4%, rgba(242,85,90,0.07), transparent 70%)',
-                }}
-            />
             <Sidebar open={open} onClose={() => setOpen(false)} />
             <div className="lg:pl-[268px]">
                 <Topbar onMenu={() => setOpen(true)} />

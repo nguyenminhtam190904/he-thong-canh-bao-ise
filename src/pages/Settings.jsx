@@ -10,7 +10,7 @@ const THRESHOLD_LABELS = {
   CRITICAL: 'CRITICAL only',
 };
 
-const cardClass = 'rounded-2xl border border-border/70 bg-card/60 p-5';
+const cardClass = 'rounded-md border border-border bg-card p-4';
 
 export default function Settings() {
   const [data, setData] = useState(null);
@@ -80,9 +80,9 @@ export default function Settings() {
         <p className="mt-1.5 text-[13px] text-muted-foreground">Saved on the server and applied immediately to every new alert, for all users.</p>
       </div>
 
-      {error && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
+      {error && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
       {data && !canEdit && (
-        <p role="note" className="rounded-lg border border-[#E3B341]/30 bg-[#E3B341]/[0.08] px-4 py-3 text-[12px] text-muted-foreground">
+        <p role="note" className="rounded-md border border-[#E3B341]/30 bg-[#E3B341]/[0.08] px-4 py-3 text-[12px] text-muted-foreground">
           Only administrators can change these settings. You can still test the Cisco ISE connection.
         </p>
       )}
@@ -131,7 +131,7 @@ export default function Settings() {
                   onChange={(event) => update('ise_quarantine_policy', event.target.value)}
                   disabled={!canEdit}
                   maxLength={64}
-                  className="h-9 w-full rounded-lg border border-border/70 bg-white/[0.02] px-3 font-mono text-[12px] focus:border-primary/40 focus:outline-none disabled:opacity-60"
+                  className="h-9 w-full rounded-md border border-border bg-white/[0.02] px-3 font-mono text-[12px] focus:border-primary/40 focus:outline-none disabled:opacity-60"
                 />
               </label>
             </div>
@@ -147,7 +147,7 @@ export default function Settings() {
                   type="button"
                   onClick={save}
                   disabled={!dirty || saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-[12px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-[12px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : saved ? <Check className="h-3.5 w-3.5" /> : null}
                   {saving ? 'Saving…' : saved ? 'Saved' : 'Save settings'}
@@ -175,7 +175,7 @@ export default function Settings() {
               type="button"
               onClick={runTest}
               disabled={testing}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border/70 px-4 py-2 text-[12px] hover:border-primary/40 hover:text-primary disabled:opacity-60"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-[12px] hover:border-primary/40 hover:text-primary disabled:opacity-60"
             >
               {testing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PlugZap className="h-3.5 w-3.5" />}
               {testing ? 'Testing connection…' : 'Test connection'}
@@ -184,7 +184,7 @@ export default function Settings() {
             {testResult && (
               <div
                 role="status"
-                className={`mt-4 rounded-lg border px-3 py-2.5 text-[12px] ${testResult.ok ? 'border-[#35C98A]/30 bg-[#35C98A]/10' : 'border-[#F2555A]/30 bg-[#F2555A]/10'}`}
+                className={`mt-4 rounded-md border px-3 py-2.5 text-[12px] ${testResult.ok ? 'border-[#35C98A]/30 bg-[#35C98A]/10' : 'border-[#F2555A]/30 bg-[#F2555A]/10'}`}
               >
                 {testResult.ok ? (
                   <>

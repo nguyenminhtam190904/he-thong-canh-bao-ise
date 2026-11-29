@@ -47,7 +47,7 @@ export default function NotificationsBell() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="relative rounded-lg border border-border/70 p-2 text-muted-foreground transition-colors hover:text-foreground"
+        className="relative rounded-md border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
         aria-label={`Notifications, ${unread} unread`}
       >
         <Bell className="h-4 w-4" />
@@ -65,8 +65,8 @@ export default function NotificationsBell() {
             aria-label="Close notifications"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute right-0 top-11 z-50 w-[320px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-border bg-popover shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
+          <div className="absolute right-0 top-11 z-50 w-[320px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-border bg-popover shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <p className="font-display text-[12px]">Latest Alerts</p>
               <button
                 type="button"
@@ -100,7 +100,7 @@ export default function NotificationsBell() {
                 >
                   <span
                     className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ background: item.severity === 'critical' ? '#F2555A' : '#4FB39B' }}
+                    style={{ background: item.severity === 'critical' ? '#F2555A' : '#3B82F6' }}
                   />
                   <span className="min-w-0">
                     <span className={`block truncate text-[12px] ${readIds.has(String(item.id)) ? 'text-muted-foreground' : 'text-foreground'}`}>

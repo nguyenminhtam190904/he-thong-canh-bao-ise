@@ -12,7 +12,7 @@ export default function SelectField({ value, onChange, options = [], placeholder
         <Select value={value} onValueChange={onChange}>
             <SelectTrigger
                 className={cn(
-                    'h-9 w-full rounded-lg border-border/70 bg-white/[0.02] text-[12px] text-foreground/90 focus:ring-1 focus:ring-primary/40',
+                    'h-9 w-full rounded-md border-border bg-white/[0.02] text-[12px] text-foreground/90 focus:ring-1 focus:ring-primary/40',
                     className
                 )}
             >

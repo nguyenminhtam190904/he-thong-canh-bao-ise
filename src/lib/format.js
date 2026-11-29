@@ -6,7 +6,7 @@ export const SEVERITIES = [
     { value: 'critical', label: 'Critical', short: 'Critical', color: '#F2555A' },
     { value: 'high', label: 'High', short: 'High', color: '#F08A3C' },
     { value: 'medium', label: 'Medium', short: 'Medium', color: '#E3B341' },
-    { value: 'low', label: 'Low', short: 'Low', color: '#4FB39B' },
+    { value: 'low', label: 'Low', short: 'Low', color: '#10B981' },
 ];
 
 export const STATUSES = [

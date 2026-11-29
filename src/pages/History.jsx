@@ -41,16 +41,16 @@ export default function History() {
           <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Event history</p>
           <h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Detection History</h1>
         </div>
-        <button type="button" onClick={() => setNonce((value) => value + 1)} className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 px-3 py-2 text-[11.5px] text-muted-foreground hover:text-foreground"><HistoryIcon className="h-3.5 w-3.5" /> Refresh</button>
+        <button type="button" onClick={() => setNonce((value) => value + 1)} className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-[11.5px] text-muted-foreground hover:text-foreground"><HistoryIcon className="h-3.5 w-3.5" /> Refresh</button>
       </div>
-      {loadingError && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{loadingError}</p>}
-      <section className="rounded-2xl border border-border/70 bg-card/60 p-4">
+      {loadingError && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{loadingError}</p>}
+      <section className="rounded-md border border-border bg-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1"><Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" /><input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search file, description, IP, or agent…" className="h-9 w-full rounded-lg border border-border/70 bg-white/[0.02] pl-9 pr-3 text-[12px] focus:border-primary/40 focus:outline-none" /></div>
+          <div className="relative flex-1"><Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" /><input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search file, description, IP, or agent…" className="h-9 w-full rounded-md border border-border bg-white/[0.02] pl-9 pr-3 text-[12px] focus:border-primary/40 focus:outline-none" /></div>
           <div className="sm:w-56"><SelectField value={action} onChange={setAction} options={ACTION_OPTIONS} /></div>
         </div>
       </section>
-      <section className="overflow-hidden rounded-2xl border border-border/70 bg-card/60">
+      <section className="overflow-hidden rounded-md border border-border bg-card">
         {loading ? <div className="flex items-center justify-center gap-2 py-20 text-[12px] text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading records…</div> : entries.length === 0 ? <div className="px-6 py-16 text-center text-sm text-muted-foreground">{loadingError || 'No records match your filters.'}</div> : (
           <ul className="divide-y divide-border/40">
             {entries.map((alert) => <li key={alert.id} className="flex flex-col gap-2 px-4 py-3.5 hover:bg-white/[0.02] sm:flex-row sm:items-center">
@@ -63,7 +63,7 @@ export default function History() {
             </li>)}
           </ul>
         )}
-        {!loading && alerts.length >= 50 && <p className="border-t border-border/60 px-4 py-3 text-[10px] text-muted-foreground">The API returns only the 50 most recent alerts; no history pagination endpoint is available.</p>}
+        {!loading && alerts.length >= 50 && <p className="border-t border-border px-4 py-3 text-[10px] text-muted-foreground">The API returns only the 50 most recent alerts; no history pagination endpoint is available.</p>}
       </section>
     </div>
   );

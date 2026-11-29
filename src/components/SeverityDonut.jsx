@@ -52,7 +52,7 @@ export default function SeverityDonut({ data = [], active = null, onSelect, tota
                             key={row.value}
                             type="button"
                             onClick={() => onSelect?.(row.value)}
-                            className={`flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors ${selected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
+                            className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors ${selected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
                                 }`}
                         >
                             <span

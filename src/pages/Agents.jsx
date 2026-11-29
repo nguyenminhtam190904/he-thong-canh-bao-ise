@@ -100,23 +100,23 @@ export default function Agents() {
         <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Device management</p>
         <h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Devices & Agents</h1>
       </div>
-      {retryError && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{retryError}</p>}
-      {error && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
+      {retryError && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{retryError}</p>}
+      {error && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border/70 bg-card/60 p-5"><div className="flex items-center justify-between"><p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Observed Devices</p><MonitorSmartphone className="h-4 w-4 text-muted-foreground" /></div><p className="mt-4 font-display text-2xl">{formatNumber(agents.length)}</p></div>
-        <div className="rounded-2xl border border-border/70 bg-card/60 p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Alerts from Devices</p><p className="mt-4 font-display text-2xl text-primary">{formatNumber(totalAlerts)}</p></div>
+        <div className="rounded-md border border-border bg-card p-4"><div className="flex items-center justify-between"><p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Observed Devices</p><MonitorSmartphone className="h-4 w-4 text-muted-foreground" /></div><p className="mt-4 font-display text-2xl">{formatNumber(agents.length)}</p></div>
+        <div className="rounded-md border border-border bg-card p-4"><p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Alerts from Devices</p><p className="mt-4 font-display text-2xl text-primary">{formatNumber(totalAlerts)}</p></div>
       </div>
-      <section className="rounded-2xl border border-border/70 bg-card/60 p-4">
+      <section className="rounded-md border border-border bg-card p-4">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search hostname, IP, MAC, or agent ID…" className="h-9 w-full rounded-lg border border-border/70 bg-white/[0.02] pl-9 pr-3 text-[12px] focus:border-primary/40 focus:outline-none" />
+          <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search hostname, IP, MAC, or agent ID…" className="h-9 w-full rounded-md border border-border bg-white/[0.02] pl-9 pr-3 text-[12px] focus:border-primary/40 focus:outline-none" />
         </div>
       </section>
-      <section className="overflow-hidden rounded-2xl border border-border/70 bg-card/60">
+      <section className="overflow-hidden rounded-md border border-border bg-card">
         {loading ? <div className="flex items-center justify-center gap-2 py-20 text-[12px] text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading devices…</div> : filtered.length === 0 ? <div className="px-6 py-16 text-center text-sm text-muted-foreground">{error || 'No devices match your filter.'}</div> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[790px] border-collapse text-left">
-              <thead><tr className="border-b border-border/70">{['Device', 'Agent ID', 'IP / MAC', 'Operating System', 'Status', 'Observed Alerts', 'Last Seen in Alert', ''].map((heading) => <th key={heading} className="px-4 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{heading}</th>)}</tr></thead>
+              <thead><tr className="border-b border-border">{['Device', 'Agent ID', 'IP / MAC', 'Operating System', 'Status', 'Observed Alerts', 'Last Seen in Alert', ''].map((heading) => <th key={heading} className="px-4 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{heading}</th>)}</tr></thead>
               <tbody>{filtered.map((agent) => <tr key={agent.id} className="border-b border-border/40 last:border-0 hover:bg-white/[0.025]">
                 <td className="px-4 py-3 text-[12.5px] text-foreground/90">{agent.hostname || 'Unknown hostname'}</td>
                 <td className="px-4 py-3 font-mono text-[11px] text-muted-foreground">{agent.agent_id || '—'}</td>
@@ -224,7 +224,7 @@ export default function Agents() {
             setClearError('');
           }}
           style={{ inset: 'auto', position: 'fixed', left: '50vw', top: '50vh', right: 'auto', bottom: 'auto', margin: 0, transform: 'translate(-50%, -50%)' }}
-          className="w-[calc(100%-2rem)] max-w-lg rounded-xl border border-border bg-background p-6 text-foreground shadow-lg backdrop:bg-black/80"
+          className="w-[calc(100%-2rem)] max-w-lg rounded-md border border-border bg-background p-6 text-foreground shadow-lg backdrop:bg-black/80"
         >
           {clearing ? (
             <div role="status" aria-live="polite" className="flex flex-col items-center justify-center gap-3 py-12 text-center text-sm text-muted-foreground">
@@ -237,7 +237,7 @@ export default function Agents() {
               <p id="clear-quarantine-description" className="mt-2 text-sm text-muted-foreground">
                 This will remove quarantine for {selectedAgent?.hostname || selectedAgent?.mac || 'this device'} in Cisco ISE.
               </p>
-              {clearError && <p role="alert" className="mt-4 rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-3 py-2 text-[12px] text-[#F2555A]">{clearError}</p>}
+              {clearError && <p role="alert" className="mt-4 rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-3 py-2 text-[12px] text-[#F2555A]">{clearError}</p>}
               <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <button type="button" onClick={() => { setSelectedAgent(null); setClearError(''); }} className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-transparent px-4 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground">
                   Cancel
