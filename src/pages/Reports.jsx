@@ -34,11 +34,8 @@ export default function Reports() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Reports</p><h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Reports & Analytics</h1><p className="mt-1.5 text-[13px] text-muted-foreground">Statistics and exported files are based on data provided by the API.</p></div>
+        <div><p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Reports</p><h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Reports & Analytics</h1></div>
         <button type="button" onClick={() => downloadRows('alert-report.csv', alerts)} disabled={!alerts.length || loading} className="inline-flex items-center gap-2 rounded-lg border border-border/70 px-3.5 py-2 text-[12px] hover:border-primary/40 hover:text-primary disabled:opacity-50"><Download className="h-3.5 w-3.5" /> Export Alerts CSV</button>
-      </div>
-      <div className="rounded-lg border border-border/70 bg-card/60 px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
-        Only the 50 most recent alerts are available from the API. No agent data, activity history, resolution status, or metrics not provided by the API are fabricated or exported.
       </div>
       {error && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -61,10 +58,6 @@ export default function Reports() {
           </section>
         </div>
       </div>
-      <section className="rounded-2xl border border-border/70 bg-card/60 p-5">
-        <h2 className="font-display text-[13px]">Exported Data</h2>
-        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">The CSV contains only alerts actually retrieved: ID, severity, type, description, IP/MAC, agent, and file metadata when provided in the payload. Missing fields are left blank.</p>
-      </section>
     </div>
   );
 }

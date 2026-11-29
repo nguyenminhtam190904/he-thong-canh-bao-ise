@@ -40,7 +40,6 @@ export default function History() {
         <div>
           <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Event history</p>
           <h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Detection History</h1>
-          <p className="mt-1.5 text-[13px] text-muted-foreground">Alert records are shown by creation time; there is no API for status change history.</p>
         </div>
         <button type="button" onClick={() => setNonce((value) => value + 1)} className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 px-3 py-2 text-[11.5px] text-muted-foreground hover:text-foreground"><HistoryIcon className="h-3.5 w-3.5" /> Refresh</button>
       </div>

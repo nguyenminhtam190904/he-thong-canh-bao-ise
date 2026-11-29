@@ -99,7 +99,6 @@ export default function Agents() {
       <div>
         <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Device management</p>
         <h1 className="mt-2 font-display text-[24px] sm:text-[28px]">Devices & Agents</h1>
-        <p className="mt-1.5 text-[13px] text-muted-foreground">Devices are built from every alert in the database. Alerts at or above the severity set in Settings automatically quarantine the device through Cisco ISE; online/offline connectivity is not provided by the API.</p>
       </div>
       {retryError && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{retryError}</p>}
       {error && <p role="alert" className="rounded-lg border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
