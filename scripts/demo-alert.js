@@ -20,7 +20,8 @@ const DEVICES = {
   ketoan: { id: '101', name: 'PC-KETOAN-01', ip: '192.168.10.21', mac: '02:00:00:DE:00:21', os: { name: 'Windows 11' } },
   nhansu: { id: '102', name: 'PC-NHANSU-02', ip: '192.168.10.22', mac: '02:00:00:DE:00:22', os: { name: 'Windows 10' } },
   kinhdoanh: { id: '103', name: 'PC-KINHDOANH-03', ip: '192.168.10.23', mac: '02:00:00:DE:00:23', os: { name: 'Windows 11' } },
-  server: { id: '104', name: 'SERVER-WEB-01', ip: '192.168.20.10', mac: null, os: { name: 'Ubuntu 22.04' } },
+  kythuat: { id: '105', name: 'PC-KYTHUAT-04', ip: '192.168.10.24', mac: '02:00:00:DE:00:24', os: { name: 'Windows 10' } },
+  server:{ id: '104', name: 'SERVER-WEB-01', ip: '192.168.20.10', mac: null, os: { name: 'Ubuntu 22.04' } },
 };
 
 const SCENARIOS = {
@@ -36,7 +37,7 @@ const SCENARIOS = {
     syscheck: { path: 'C:\\Windows\\System32\\drivers\\etc\\hosts' },
   },
   high: {
-    device: DEVICES.ketoan,
+    device: DEVICES.kythuat,
     alert_type: 'MALWARE',
     rule: { id: '92213', level: 10, description: 'PowerShell thực thi script đáng ngờ tải từ Internet' },
     syscheck: { path: 'C:\\Users\\Public\\update.ps1' },
