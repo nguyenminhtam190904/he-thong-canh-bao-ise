@@ -33,7 +33,13 @@ export default function Settings() {
   }, []);
 
   const canEdit = Boolean(data?.canEdit);
-  const dirty = Boolean(form && data && JSON.stringify(form) !== JSON.stringify(data.settings));
+  // Chỉ coi là "có thay đổi" khi toggle, severity hoặc policy name khác giá trị đang lưu
+  // (policy name so sánh sau khi bỏ khoảng trắng hai đầu, giống server)
+  const dirty = Boolean(form && data && (
+    Boolean(form.auto_quarantine_enabled) !== Boolean(data.settings.auto_quarantine_enabled)
+    || form.auto_quarantine_min_severity !== data.settings.auto_quarantine_min_severity
+    || String(form.ise_quarantine_policy ?? '').trim() !== String(data.settings.ise_quarantine_policy ?? '').trim()
+  ));
 
   const update = (key, value) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -77,7 +83,6 @@ export default function Settings() {
       <div>
         <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/70">Settings</p>
         <h1 className="mt-2 font-display text-[24px] sm:text-[28px]">System Settings</h1>
-        <p className="mt-1.5 text-[13px] text-muted-foreground">Saved on the server and applied immediately to every new alert, for all users.</p>
       </div>
 
       {error && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
@@ -88,16 +93,16 @@ export default function Settings() {
       )}
 
       {form && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <section className={cardClass}>
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+          <section className={`${cardClass} lg:col-span-7`}>
             <h2 className="font-display text-[14px]">Automatic Quarantine</h2>
-            <p className="mt-1 text-[11.5px] text-muted-foreground">When an alert arrives from Wazuh, the server sends the device MAC to Cisco ISE (ANC apply) according to these rules.</p>
+            <p className="mt-1 text-[11.5px] text-muted-foreground">Sends the device MAC to Cisco ISE (ANC) when an alert arrives.</p>
 
             <div className="mt-4 divide-y divide-border/40">
               <div className="flex items-start justify-between gap-4 py-3.5">
                 <div className="min-w-0">
                   <p className="text-[12.5px] text-foreground/90">Quarantine devices automatically</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">When off, alerts are still recorded but nothing is sent to ISE. Devices can still be released from Devices & Agents.</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">When off, alerts are only recorded.</p>
                 </div>
                 <Switch
                   checked={Boolean(form.auto_quarantine_enabled)}
@@ -108,10 +113,7 @@ export default function Settings() {
               </div>
 
               <div className="grid gap-2 py-3.5 sm:grid-cols-[1fr_220px] sm:items-center sm:gap-4">
-                <div className="min-w-0">
-                  <p className="text-[12.5px] text-foreground/90">Minimum severity</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">Alerts at or above this level trigger quarantine.</p>
-                </div>
+                <p className="min-w-0 text-[12.5px] text-foreground/90">Minimum severity</p>
                 <fieldset disabled={!canEdit || !form.auto_quarantine_enabled} className="disabled:opacity-60">
                   <SelectField
                     value={form.auto_quarantine_min_severity}
@@ -147,7 +149,11 @@ export default function Settings() {
                   type="button"
                   onClick={save}
                   disabled={!dirty || saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-[12px] font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+                  className={`inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-[12px] font-medium transition-colors ${
+                    dirty || saving || saved
+                      ? 'bg-primary text-primary-foreground hover:opacity-90'
+                      : 'cursor-not-allowed border border-slate-700 bg-[#141923] text-slate-500'
+                  }`}
                 >
                   {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : saved ? <Check className="h-3.5 w-3.5" /> : null}
                   {saving ? 'Saving…' : saved ? 'Saved' : 'Save settings'}
@@ -156,14 +162,18 @@ export default function Settings() {
             )}
           </section>
 
-          <section className={cardClass}>
+          <section className={`${cardClass} lg:col-span-5`}>
             <h2 className="font-display text-[14px]">Cisco ISE Connection</h2>
-            <p className="mt-1 text-[11.5px] text-muted-foreground">Address and credentials come from the server's .env file (ISE_BASE_URL, ISE_USER, ISE_PASSWORD).</p>
+            <p className="mt-1 text-[11.5px] text-muted-foreground">Loaded from server environment (.env).</p>
 
             <dl className="mt-4 space-y-2 text-[12px]">
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">ISE address</dt>
                 <dd className="font-mono text-foreground/90">{data.ise?.host || '—'}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">API Protocol</dt>
+                <dd className="font-mono text-foreground/90">ERS REST (HTTPS)</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">Configuration</dt>

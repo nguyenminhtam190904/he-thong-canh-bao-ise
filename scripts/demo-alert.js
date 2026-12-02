@@ -28,30 +28,30 @@ const SCENARIOS = {
   low: {
     device: DEVICES.nhansu,
     alert_type: 'AUTH_FAILURE',
-    rule: { id: '60122', level: 5, description: 'Đăng nhập Windows thất bại nhiều lần (sai mật khẩu)' },
+    rule: { id: '60122', level: 5, description: 'Multiple Windows logon failures (wrong password)' },
   },
   medium: {
     device: DEVICES.kinhdoanh,
     alert_type: 'FILE_INTEGRITY',
-    rule: { id: '550', level: 7, description: 'Tệp hệ thống bị thay đổi: file hosts' },
+    rule: { id: '550', level: 7, description: 'Integrity checksum changed: system hosts file' },
     syscheck: { path: 'C:\\Windows\\System32\\drivers\\etc\\hosts' },
   },
   high: {
     device: DEVICES.kythuat,
     alert_type: 'MALWARE',
-    rule: { id: '92213', level: 10, description: 'PowerShell thực thi script đáng ngờ tải từ Internet' },
+    rule: { id: '92213', level: 10, description: 'PowerShell executed a suspicious script downloaded from the Internet' },
     syscheck: { path: 'C:\\Users\\Public\\update.ps1' },
   },
   critical: {
     device: DEVICES.ketoan,
     alert_type: 'MALWARE',
-    rule: { id: '87105', level: 12, description: 'VirusTotal: phát hiện mã độc Trojan (45/70 engine)' },
+    rule: { id: '87105', level: 12, description: 'VirusTotal: Trojan detected (45/70 engines)' },
     syscheck: { path: 'C:\\Users\\ketoan\\Downloads\\invoice.exe' },
   },
   nomac: {
     device: DEVICES.server,
     alert_type: 'MALWARE',
-    rule: { id: '87105', level: 12, description: 'VirusTotal: phát hiện webshell trên máy chủ web' },
+    rule: { id: '87105', level: 12, description: 'VirusTotal: web shell detected on web server' },
     syscheck: { path: '/var/www/html/uploads/shell.php' },
   },
 };
