@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Loader2, RotateCw } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import SeverityBadge from '@/components/SeverityBadge';
 import StatusBadge from '@/components/StatusBadge';
 import { formatDateTime } from '@/lib/format';
@@ -16,9 +16,7 @@ function FilePath({ path }) {
     ));
 }
 
-// onRetry (tuỳ chọn): khi được truyền vào, các dòng "Quarantine failed" có thêm nút Retry CoA cạnh View.
-// retryingId: id cảnh báo đang được gửi lại lệnh, để hiện vòng xoay và tạm khoá các nút Retry khác.
-export default function AlertTable({ alerts = [], emptyLabel = 'No alerts found.', onRetry, retryingId = null }) {
+export default function AlertTable({ alerts = [], emptyLabel = 'No alerts found.' }) {
     if (!alerts.length) {
         return (
             <div className="px-6 py-14 text-center text-sm text-muted-foreground">{emptyLabel}</div>
@@ -90,32 +88,13 @@ export default function AlertTable({ alerts = [], emptyLabel = 'No alerts found.
                                     <StatusBadge status={alert.status} />
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3 text-right">
-                                    <div className="inline-flex items-center gap-3">
-                                        {onRetry && alert.status === 'quarantine_failed' && (
-                                            <button
-                                                type="button"
-                                                onClick={() => onRetry(alert)}
-                                                disabled={!alert.device_mac || retryingId !== null}
-                                                aria-busy={retryingId === alert.id}
-                                                title={alert.device_mac
-                                                    ? `Re-send the ANC quarantine (CoA) for ${alert.device_mac} to Cisco ISE`
-                                                    : 'This alert has no MAC address, so Cisco ISE cannot quarantine the device.'}
-                                                className="inline-flex items-center gap-1.5 rounded border border-primary/30 bg-primary/10 px-2 py-1 text-[11px] text-primary transition-colors hover:bg-primary/15 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary/10"
-                                            >
-                                                {retryingId === alert.id
-                                                    ? <Loader2 className="h-3 w-3 animate-spin" />
-                                                    : <RotateCw className="h-3 w-3" />}
-                                                Retry CoA
-                                            </button>
-                                        )}
-                                        <Link
-                                            to={`/alerts/${alert.id}`}
-                                            className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-primary"
-                                        >
-                                            View
-                                            <ArrowUpRight className="h-3 w-3" />
-                                        </Link>
-                                    </div>
+                                    <Link
+                                        to={`/alerts/${alert.id}`}
+                                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-primary"
+                                    >
+                                        View
+                                        <ArrowUpRight className="h-3 w-3" />
+                                    </Link>
                                 </td>
                             </tr>
                         );

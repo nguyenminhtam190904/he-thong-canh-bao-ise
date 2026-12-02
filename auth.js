@@ -1,5 +1,5 @@
 // Đăng nhập bằng tài khoản/mật khẩu lưu trong database riêng (auth-db.js).
-// - Mật khẩu được băm bằng scrypt (có salt), không lưu dạng rõ.
+// - Mật khẩu được băm bằng scrypt, không lưu dạng rõ.
 // - Phiên đăng nhập là token ký HMAC, lưu trong cookie httpOnly.
 const crypto = require('crypto');
 const express = require('express');

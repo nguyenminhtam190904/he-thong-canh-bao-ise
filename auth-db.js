@@ -1,4 +1,4 @@
-// Kết nối tới database RIÊNG dùng để lưu tài khoản đăng nhập (tách khỏi database cảnh báo).
+// Kết nối tới database RIÊNG dùng để lưu tài khoản đăng nhập.
 const { Pool } = require('pg');
 require('dotenv').config();
 
@@ -16,7 +16,7 @@ function connectionConfig(database) {
 
 const authPool = new Pool(connectionConfig(AUTH_DB_NAME));
 
-// Tạo database (nếu chưa có) và bảng users.
+// Tạo database và bảng users.
 async function ensureAuthDatabase() {
   const admin = new Pool(connectionConfig('postgres'));
   try {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Download, ChevronLeft, ChevronRight, RotateCcw, Loader2, X } from 'lucide-react';
-import { fetchAlerts, downloadRows, quarantineDevice } from '@/api/alerts';
+import { Search, Download, ChevronLeft, ChevronRight, RotateCcw, Loader2 } from 'lucide-react';
+import { fetchAlerts, downloadRows } from '@/api/alerts';
 import AlertTable from '@/components/AlertTable';
 import SelectField from '@/components/SelectField';
 import { SEVERITIES, STATUSES, formatNumber } from '@/lib/format';
@@ -44,8 +44,6 @@ export default function Alerts() {
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [retryingId, setRetryingId] = useState(null);
-  const [notice, setNotice] = useState(null);
   const { version } = useLiveAlerts();
 
   const loadAlerts = useCallback(() => fetchAlerts()
@@ -95,24 +93,6 @@ export default function Alerts() {
   };
   const exportFiltered = () => downloadRows('alerts.csv', filtered);
 
-  // Gửi lại lệnh cách ly ANC cho thiết bị của cảnh báo "Quarantine failed" (Cisco ISE thực hiện CoA).
-  // Dùng chung API với nút "Retry quarantine" ở trang Devices.
-  async function handleRetryCoa(alert) {
-    if (!alert.device_mac || retryingId !== null) return;
-    const device = alert.agent_name || alert.device_mac;
-    setNotice(null);
-    setRetryingId(alert.id);
-    try {
-      await quarantineDevice(alert.device_mac);
-      setNotice({ type: 'success', text: `Cisco ISE accepted the quarantine request (CoA) for ${device}.` });
-    } catch (retryError) {
-      setNotice({ type: 'error', text: `${device}: ${retryError.message || 'Could not send the CoA request.'}` });
-    }
-    // Tải lại để lấy trạng thái chính xác từ server
-    await loadAlerts();
-    setRetryingId(null);
-  }
-
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -129,19 +109,6 @@ export default function Alerts() {
       </div>
 
       {error && <p role="alert" className="rounded-md border border-[#F2555A]/30 bg-[#F2555A]/10 px-4 py-3 text-[12px] text-[#F2555A]">{error}</p>}
-      {notice && (
-        <div
-          role={notice.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-start justify-between gap-3 rounded-md border px-4 py-3 text-[12px] ${notice.type === 'error'
-            ? 'border-[#F2555A]/30 bg-[#F2555A]/10 text-[#F2555A]'
-            : 'border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]'}`}
-        >
-          <span>{notice.text}</span>
-          <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss message" className="shrink-0 opacity-70 hover:opacity-100">
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
 
       {/* Thanh lọc một hàng: ô tìm kiếm giãn lấp chỗ trống, 2 ô ngày cố định 135px, nút Reset ở cuối hàng */}
       <section className="rounded-md border border-border bg-card p-4">
@@ -166,7 +133,7 @@ export default function Alerts() {
       <section className="overflow-hidden rounded-md border border-border bg-card">
         {loading
           ? <div className="flex items-center justify-center gap-2 py-20 text-[12px] text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading alerts…</div>
-          : <AlertTable alerts={pageItems} emptyLabel={error ? 'Could not load data.' : 'No alerts match your filters.'} onRetry={handleRetryCoa} retryingId={retryingId} />}
+          : <AlertTable alerts={pageItems} emptyLabel={error ? 'Could not load data.' : 'No alerts match your filters.'} />}
         {!loading && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-2.5">
             <p className="text-[11px] tabular-nums text-muted-foreground">
