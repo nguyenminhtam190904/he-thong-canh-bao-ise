@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src/App.jsx src/main.jsx src/api src/pages src/components/Topbar.jsx src/components/AlertTable.jsx src/components/NotificationsBell.jsx --ext .js,.jsx --quiet"
+    "lint": "eslint src/App.jsx src/main.jsx src/api src/pages src/components/Topbar.jsx src/components/AlertTable.jsx src/components/NotificationsBell.jsx src/components/ConfirmDialog.jsx --ext .js,.jsx --quiet"
   },
   "keywords": [],
   "author": "",

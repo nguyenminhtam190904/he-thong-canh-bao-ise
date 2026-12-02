@@ -82,6 +82,41 @@ export async function fetchAlerts() {
   return Array.isArray(result?.data) ? result.data.map(normalizeAlert) : [];
 }
 
+// Số bản ghi sẽ bị xóa khi Purge Logs: { deletable, kept }
+export async function fetchPurgePreview() {
+  const response = await fetch('/api/alerts/purge-preview', { headers: { Accept: 'application/json' } });
+  notifyUnauthorized(response);
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(result?.error || `Could not count the records to purge (${response.status}).`);
+  }
+  return result;
+}
+
+export async function purgeAlerts() {
+  const response = await fetch('/api/alerts', { method: 'DELETE', headers: { Accept: 'application/json' } });
+  notifyUnauthorized(response);
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(result?.error || `Could not purge the logs (${response.status}).`);
+  }
+  return result;
+}
+
+export async function deleteAlerts(ids) {
+  const response = await fetch('/api/alerts/delete', {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids }),
+  });
+  notifyUnauthorized(response);
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(result?.error || `Could not delete the selected alerts (${response.status}).`);
+  }
+  return result;
+}
+
 export async function fetchDashboardSummary() {
   const response = await fetch('/api/dashboard-summary', { headers: { Accept: 'application/json' } });
   notifyUnauthorized(response);

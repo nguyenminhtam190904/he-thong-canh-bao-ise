@@ -290,6 +290,68 @@ app.get('/api/alerts', requireAuth, async (req, res) => {
   }
 });
 
+// Đếm số bản ghi sẽ bị xóa khi Purge Logs, để hộp thoại xác nhận hiển thị đúng con số
+// trên toàn bộ database (trang History chỉ tải 50 bản ghi mới nhất).
+app.get('/api/alerts/purge-preview', requireAuth, async (req, res) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Only administrators can purge logs.' });
+  }
+  try {
+    const result = await pool.query(`
+      SELECT
+        COUNT(*) FILTER (WHERE is_quarantined IS NOT TRUE)::int AS deletable,
+        COUNT(*) FILTER (WHERE is_quarantined IS TRUE)::int AS kept
+      FROM alerts
+    `);
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error('Could not count alerts to purge:', err);
+    res.status(500).json({ error: 'Could not count the records to purge.' });
+  }
+});
+
+// Purge Logs: xóa lịch sử cảnh báo (chỉ admin). Giữ lại các alert đang cách ly để vẫn còn
+// thiết bị trên trang Devices và còn gỡ cách ly được.
+app.delete('/api/alerts', requireAuth, async (req, res) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Only administrators can purge logs.' });
+  }
+  try {
+    const result = await pool.query('DELETE FROM alerts WHERE is_quarantined IS NOT TRUE');
+    const kept = await pool.query('SELECT COUNT(*)::int AS count FROM alerts');
+    console.log(`🗑️  ${req.user.username} đã xóa ${result.rowCount} cảnh báo khỏi lịch sử.`);
+    broadcastAlertChange('history-cleared', { deleted: result.rowCount });
+    res.json({ deleted: result.rowCount, kept: kept.rows[0].count });
+  } catch (err) {
+    console.error('Could not clear alert history:', err);
+    res.status(500).json({ error: 'Could not clear the history.' });
+  }
+});
+
+// Xóa các cảnh báo được chọn (chỉ admin). Alert đang cách ly sẽ bị bỏ qua.
+app.post('/api/alerts/delete', requireAuth, async (req, res) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Only administrators can delete alerts.' });
+  }
+  const ids = Array.isArray(req.body?.ids) ? req.body.ids : null;
+  if (!ids || ids.length === 0 || ids.length > 1000
+      || !ids.every((id) => (typeof id === 'number' || typeof id === 'string') && String(id).length <= 64)) {
+    return res.status(400).json({ error: 'A list of alert ids is required.' });
+  }
+  try {
+    const result = await pool.query(
+      'DELETE FROM alerts WHERE id::text = ANY($1::text[]) AND is_quarantined IS NOT TRUE',
+      [ids.map(String)]
+    );
+    console.log(`🗑️  ${req.user.username} đã xóa ${result.rowCount} cảnh báo được chọn.`);
+    if (result.rowCount > 0) broadcastAlertChange('alerts-deleted', { deleted: result.rowCount });
+    res.json({ deleted: result.rowCount, skipped: ids.length - result.rowCount });
+  } catch (err) {
+    console.error('Could not delete alerts:', err);
+    res.status(500).json({ error: 'Could not delete the selected alerts.' });
+  }
+});
+
 // Mỗi alert được gắn một "device_key" để gom theo thiết bị (giống cách frontend nhận diện):
 // agent id -> tên máy -> IP -> MAC. Dùng chung cho danh sách thiết bị và thống kê dashboard.
 const DEVICE_ALERTS_CTE = `
